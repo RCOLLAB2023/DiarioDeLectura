@@ -66,6 +66,12 @@ class MainActivity : AppCompatActivity() { // MainActivity es la pantalla de Log
             return // sale de la función
         }
 
+        if (clave.length < 6) { // si la contraseña tiene menos de 6 caracteres (se rechaza sin consultar a Firebase)
+            edtClave.error = getString(R.string.err_clave_corta) // muestra el error en el campo
+            edtClave.requestFocus() // lleva el cursor al campo
+            return // sale de la función
+        }
+
         // Los datos tienen buen formato: ahora se consulta a Firebase.
         btnIngresar.isEnabled = false // desactiva el botón para que no se toque dos veces mientras espera
 
@@ -74,13 +80,13 @@ class MainActivity : AppCompatActivity() { // MainActivity es la pantalla de Log
                 btnIngresar.isEnabled = true // vuelve a activar el botón
 
                 if (tarea.isSuccessful) { // si Firebase aceptó el correo y la contraseña
+                    Toast.makeText(this, R.string.msg_bienvenida, Toast.LENGTH_SHORT).show() // Toast de bienvenida
                     startActivity(Intent(this, ListaLibrosActivity::class.java)) // abre la Lista de libros
                     finish() // cierra el Login para que "atrás" no vuelva a él
                 } else { // si Firebase devolvió un error
                     val error = tarea.exception // guarda el error para revisar de qué tipo es
                     if (error is FirebaseAuthInvalidCredentialsException || error is FirebaseAuthInvalidUserException) { // contraseña mala o cuenta inexistente
-                        edtClave.error = getString(R.string.err_login_invalido) // muestra el error en el campo de la contraseña
-                        edtClave.requestFocus() // lleva el cursor al campo
+                        Toast.makeText(this, R.string.err_login_invalido, Toast.LENGTH_LONG).show() // Toast de error; se queda en el Login
                     } else if (error is FirebaseNetworkException) { // no hay internet
                         Toast.makeText(this, R.string.err_sin_conexion, Toast.LENGTH_LONG).show() // avisa que falta conexión
                     } else { // cualquier otro error

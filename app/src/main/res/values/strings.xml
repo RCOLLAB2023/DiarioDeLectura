@@ -97,4 +97,5 @@
     <string name="err_login_invalido">Correo o contraseña incorrectos</string>
     <string name="err_sin_conexion">Sin conexión a internet. Inténtalo de nuevo.</string>
     <string name="err_login_generico">No se pudo iniciar sesión. Inténtalo de nuevo.</string>
+    <string name="msg_bienvenida">¡Bienvenido/a! Sesión iniciada.</string>
 </resources>
