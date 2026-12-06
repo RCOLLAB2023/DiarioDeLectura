@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1084823167493",
+    "project_id": "diario-de-lectura-98b39",
+    "storage_bucket": "diario-de-lectura-98b39.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1084823167493:android:2bd4b2d5bf8230015d726c",
+        "android_client_info": {
+          "package_name": "com.example.diariodelectura"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRRnTYZcwH2ZX2WqRk8lljavSSRgifVYg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
