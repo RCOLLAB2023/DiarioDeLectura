@@ -94,4 +94,7 @@
     <string name="err_correo_duplicado">Este correo ya está registrado</string>
     <string name="err_registro_generico">No se pudo crear la cuenta. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="msg_cuenta_creada">Cuenta creada. Ahora ingresa con tu correo y contraseña.</string>
+    <string name="err_login_invalido">Correo o contraseña incorrectos</string>
+    <string name="err_sin_conexion">Sin conexión a internet. Inténtalo de nuevo.</string>
+    <string name="err_login_generico">No se pudo iniciar sesión. Inténtalo de nuevo.</string>
 </resources>
