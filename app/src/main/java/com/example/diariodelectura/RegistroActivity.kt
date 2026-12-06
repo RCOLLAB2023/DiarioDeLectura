@@ -14,6 +14,7 @@ import androidx.core.view.ViewCompat // ayuda para trabajar con vistas
 import androidx.core.view.WindowInsetsCompat // medidas de las barras del sistema
 import com.google.firebase.auth.FirebaseAuth // FirebaseAuth: la puerta de entrada a la autenticación de Firebase
 import com.google.firebase.auth.FirebaseAuthUserCollisionException // error de Firebase: ese correo ya tiene cuenta
+import android.widget.RadioButton // RadioButton: cada opción del grupo de género
 
 class RegistroActivity : AppCompatActivity() { // pantalla de registro
     override fun onCreate(savedInstanceState: Bundle?) { // se ejecuta al crear la pantalla
@@ -91,7 +92,9 @@ class RegistroActivity : AppCompatActivity() { // pantalla de registro
 
                 if (tarea.isSuccessful) { // si la cuenta se creó bien
                     auth.signOut() // Firebase deja la sesión abierta al registrar; la cerramos para que entre por el Login
-                    Toast.makeText(this, R.string.msg_cuenta_creada, Toast.LENGTH_LONG).show() // avisa que funcionó
+                    val opcionGenero = findViewById<RadioButton>(rgGenero.checkedRadioButtonId) // busca la opción de género marcada (ya se validó que hay una)
+                    val textoGenero = opcionGenero.text.toString() // lee el texto de esa opción, por ejemplo "Femenino"
+                    Toast.makeText(this, getString(R.string.msg_registro_ok, nombre, textoGenero), Toast.LENGTH_LONG).show() // Toast con el nombre y el género elegido
                     finish() // cierra el Registro y vuelve al Login
                 } else { // si Firebase devolvió un error
                     if (tarea.exception is FirebaseAuthUserCollisionException) { // si el error es "ese correo ya existe"
