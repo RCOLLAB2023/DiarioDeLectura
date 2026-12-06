@@ -23,7 +23,19 @@ class ListaLibrosActivity : AppCompatActivity() { // pantalla con la lista de li
 
         val rvLibros = findViewById<RecyclerView>(R.id.rvLibros) // busca la lista en el layout
         rvLibros.layoutManager = LinearLayoutManager(this) // le dice que ponga las filas en vertical
-        rvLibros.adapter = LibroAdapter(LibrosRepository.libros) // conecta el adaptador con los libros del repositorio
+        // Segundo parámetro: la función que se ejecuta al tocar una tarjeta; "libro" es la tarjeta tocada
+        rvLibros.adapter = LibroAdapter(LibrosRepository.libros) { libro -> abrirDetalle(libro) }
+    }
+
+    private fun abrirDetalle(libro: Libro) { // arma el viaje al Detalle llevando los datos del libro
+        val intent = Intent(this, DetalleLibroActivity::class.java) // mensaje: abrir la pantalla Detalle
+        intent.putExtra(DetalleLibroActivity.EXTRA_TITULO, libro.titulo) // mete el título en el mensaje
+        intent.putExtra(DetalleLibroActivity.EXTRA_AUTOR, libro.autor) // mete el autor
+        intent.putExtra(DetalleLibroActivity.EXTRA_GENERO, libro.genero) // mete el género
+        intent.putExtra(DetalleLibroActivity.EXTRA_NOTA, libro.nota) // mete la nota (número)
+        intent.putExtra(DetalleLibroActivity.EXTRA_RESENA, libro.resena) // mete la reseña
+        intent.putExtra(DetalleLibroActivity.EXTRA_LEIDO, libro.capitulosLeidos >= libro.totalCapitulos) // true si ya lo terminó
+        startActivity(intent) // abre el Detalle
     }
 
     fun irAAgregar(view: View) { // la llama android:onClick="irAAgregar" del botón + Agregar

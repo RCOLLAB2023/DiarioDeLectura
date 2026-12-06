@@ -89,4 +89,6 @@
     <string name="btn_sumar_capitulo">+1</string>
     <string name="desc_btn_sumar_capitulo">Sumar un capítulo leído</string>
     <string name="msg_todos_capitulos">Ya leíste todos los capítulos de este libro</string>
+    <string name="detalle_genero_fmt">Género: %1$s</string>
+    <string name="detalle_nota_fmt">Nota: %1$d de 5</string>
 </resources>
