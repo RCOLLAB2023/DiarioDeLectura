@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla Lista de libros. ScrollView: permite desplazar si el contenido no cabe. -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Pantalla Lista de libros. La raíz es fija; el RecyclerView hace su propio scroll. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:orientation="vertical">
 
-    <!-- Columna única; el padding va aquí y no en la raíz. -->
+    <!-- Contenedor interno: el padding va aquí y no en la raíz (la raíz recibe el espacio de las barras del sistema). -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="24dp">
 
@@ -72,161 +72,14 @@
                 android:text="@string/btn_ia" />
         </LinearLayout>
 
-        <!-- Tarjeta del libro 1 (se reemplazará por un RecyclerView en los commits de la lista). -->
-        <LinearLayout
+        <!-- Lista de libros: alto 0dp + weight 1 ocupa todo el espacio que queda y se desplaza sola. -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLibros"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@color/fondo_tarjeta"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="12dp">
-
-            <ImageView
-                android:id="@+id/imgPortada1"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_logo" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txtTituloLibro1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/libro1_titulo"
-                    android:textColor="@color/texto_principal"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/txtAutorLibro1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/libro1_autor"
-                    android:textColor="@color/texto_secundario"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/txtNotaLibro1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/libro1_nota"
-                android:textColor="@color/acento"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Tarjeta del libro 2. -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_marginTop="12dp"
-            android:background="@color/fondo_tarjeta"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="12dp">
-
-            <ImageView
-                android:id="@+id/imgPortada2"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_logo" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txtTituloLibro2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/libro2_titulo"
-                    android:textColor="@color/texto_principal"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/txtAutorLibro2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/libro2_autor"
-                    android:textColor="@color/texto_secundario"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/txtNotaLibro2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/libro2_nota"
-                android:textColor="@color/acento"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Tarjeta del libro 3. -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@color/fondo_tarjeta"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="12dp">
-
-            <ImageView
-                android:id="@+id/imgPortada3"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_logo" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txtTituloLibro3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/libro3_titulo"
-                    android:textColor="@color/texto_principal"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/txtAutorLibro3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/libro3_autor"
-                    android:textColor="@color/texto_secundario"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/txtNotaLibro3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/libro3_nota"
-                android:textColor="@color/acento"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+            android:layout_weight="1"
+            android:clipToPadding="false" />
 
     </LinearLayout>
-</ScrollView>
+</LinearLayout>
