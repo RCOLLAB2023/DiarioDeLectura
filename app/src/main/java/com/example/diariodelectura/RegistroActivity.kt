@@ -3,6 +3,7 @@ package com.example.diariodelectura // paquete (carpeta lógica) donde vive esta
 import android.os.Bundle // Bundle: estado guardado de la pantalla
 import android.util.Patterns // Patterns: formatos ya hechos por Android, como el del correo
 import android.view.View // View: tipo del elemento tocado
+import android.widget.Button // Button: botón
 import android.widget.CheckBox // CheckBox: casilla que se marca o desmarca
 import android.widget.EditText // EditText: campo donde se escribe
 import android.widget.RadioGroup // RadioGroup: grupo de opciones donde solo se elige una
@@ -11,6 +12,8 @@ import androidx.activity.enableEdgeToEdge // dibuja bajo las barras del sistema
 import androidx.appcompat.app.AppCompatActivity // clase base de las pantallas
 import androidx.core.view.ViewCompat // ayuda para trabajar con vistas
 import androidx.core.view.WindowInsetsCompat // medidas de las barras del sistema
+import com.google.firebase.auth.FirebaseAuth // FirebaseAuth: la puerta de entrada a la autenticación de Firebase
+import com.google.firebase.auth.FirebaseAuthUserCollisionException // error de Firebase: ese correo ya tiene cuenta
 
 class RegistroActivity : AppCompatActivity() { // pantalla de registro
     override fun onCreate(savedInstanceState: Bundle?) { // se ejecuta al crear la pantalla
@@ -31,6 +34,7 @@ class RegistroActivity : AppCompatActivity() { // pantalla de registro
         val edtRepetir = findViewById<EditText>(R.id.edtRepetirClave) // busca el campo de repetir contraseña
         val rgGenero = findViewById<RadioGroup>(R.id.rgGeneroLiterario) // busca el grupo de géneros
         val chkTerminos = findViewById<CheckBox>(R.id.chkTerminos) // busca la casilla de términos
+        val btnCrear = findViewById<Button>(R.id.btnCrearCuenta) // busca el botón Crear cuenta
 
         val nombre = edtNombre.text.toString().trim() // lee el nombre sin espacios de los bordes
         val correo = edtCorreo.text.toString().trim() // lee el correo sin espacios de los bordes
@@ -77,9 +81,27 @@ class RegistroActivity : AppCompatActivity() { // pantalla de registro
             return // sale de la función
         }
 
-        // Todo está bien. En el Commit 11 aquí se creará la cuenta en Firebase.
-        Toast.makeText(this, R.string.msg_registro_valido, Toast.LENGTH_SHORT).show() // mensaje temporal
-        finish() // cierra el Registro y vuelve al Login
+        // Todo es válido: ahora se crea la cuenta en Firebase.
+        btnCrear.isEnabled = false // desactiva el botón para que no se toque dos veces mientras espera
+        val auth = FirebaseAuth.getInstance() // obtiene el objeto de autenticación de Firebase
+
+        auth.createUserWithEmailAndPassword(correo, clave) // pide a Firebase crear la cuenta (corre en segundo plano)
+            .addOnCompleteListener(this) { tarea -> // se ejecuta cuando Firebase responde; "tarea" trae el resultado
+                btnCrear.isEnabled = true // vuelve a activar el botón
+
+                if (tarea.isSuccessful) { // si la cuenta se creó bien
+                    auth.signOut() // Firebase deja la sesión abierta al registrar; la cerramos para que entre por el Login
+                    Toast.makeText(this, R.string.msg_cuenta_creada, Toast.LENGTH_LONG).show() // avisa que funcionó
+                    finish() // cierra el Registro y vuelve al Login
+                } else { // si Firebase devolvió un error
+                    if (tarea.exception is FirebaseAuthUserCollisionException) { // si el error es "ese correo ya existe"
+                        edtCorreo.error = getString(R.string.err_correo_duplicado) // muestra el error en el campo del correo
+                        edtCorreo.requestFocus() // lleva el cursor al campo
+                    } else { // cualquier otro error (sin internet, etc.)
+                        Toast.makeText(this, R.string.err_registro_generico, Toast.LENGTH_LONG).show() // mensaje general
+                    }
+                }
+            }
     }
 
     fun irAlLogin(view: View) { // la llama android:onClick="irAlLogin" del texto "Ingresa"

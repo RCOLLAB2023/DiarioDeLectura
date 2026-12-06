@@ -91,4 +91,7 @@
     <string name="msg_todos_capitulos">Ya leíste todos los capítulos de este libro</string>
     <string name="detalle_genero_fmt">Género: %1$s</string>
     <string name="detalle_nota_fmt">Nota: %1$d de 5</string>
+    <string name="err_correo_duplicado">Este correo ya está registrado</string>
+    <string name="err_registro_generico">No se pudo crear la cuenta. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="msg_cuenta_creada">Cuenta creada. Ahora ingresa con tu correo y contraseña.</string>
 </resources>
