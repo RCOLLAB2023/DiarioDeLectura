@@ -1,25 +1,88 @@
-package com.example.diariodelectura // paquete donde vive esta clase
+package com.example.diariodelectura // paquete (carpeta lógica) donde vive esta clase
 
-import android.os.Bundle // estado guardado de la pantalla
-import android.view.View // tipo del elemento tocado
+import android.os.Bundle // Bundle: estado guardado de la pantalla
+import android.util.Patterns // Patterns: formatos ya hechos por Android, como el del correo
+import android.view.View // View: tipo del elemento tocado
+import android.widget.CheckBox // CheckBox: casilla que se marca o desmarca
+import android.widget.EditText // EditText: campo donde se escribe
+import android.widget.RadioGroup // RadioGroup: grupo de opciones donde solo se elige una
+import android.widget.Toast // Toast: mensaje corto que aparece y se va solo
 import androidx.activity.enableEdgeToEdge // dibuja bajo las barras del sistema
 import androidx.appcompat.app.AppCompatActivity // clase base de las pantallas
-import androidx.core.view.ViewCompat // ayuda para vistas
+import androidx.core.view.ViewCompat // ayuda para trabajar con vistas
 import androidx.core.view.WindowInsetsCompat // medidas de las barras del sistema
 
-class RegistroActivity : AppCompatActivity() { // pantalla de Registro
+class RegistroActivity : AppCompatActivity() { // pantalla de registro
     override fun onCreate(savedInstanceState: Bundle?) { // se ejecuta al crear la pantalla
         super.onCreate(savedInstanceState) // código base de Android
         enableEdgeToEdge() // pantalla completa
         setContentView(R.layout.activity_registro) // dibuja activity_registro.xml
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets -> // escucha los márgenes del sistema
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets -> // escucha los márgenes de las barras
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()) // mide las barras
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom) // deja ese espacio libre
-            insets // devuelve las medidas usadas
+            insets // devuelve las medidas ya usadas
         }
     }
 
-    fun irAlLogin(view: View) { // la llama android:onClick="irAlLogin" del texto "¿Ya tienes cuenta?"
-        finish() // cierra el Registro y reaparece el Login que estaba debajo
+    fun crearCuenta(view: View) { // la llama android:onClick="crearCuenta" del botón Crear cuenta
+        val edtNombre = findViewById<EditText>(R.id.edtNombre) // busca el campo del nombre
+        val edtCorreo = findViewById<EditText>(R.id.edtCorreoRegistro) // busca el campo del correo
+        val edtClave = findViewById<EditText>(R.id.edtClaveRegistro) // busca el campo de la contraseña
+        val edtRepetir = findViewById<EditText>(R.id.edtRepetirClave) // busca el campo de repetir contraseña
+        val rgGenero = findViewById<RadioGroup>(R.id.rgGeneroLiterario) // busca el grupo de géneros
+        val chkTerminos = findViewById<CheckBox>(R.id.chkTerminos) // busca la casilla de términos
+
+        val nombre = edtNombre.text.toString().trim() // lee el nombre sin espacios de los bordes
+        val correo = edtCorreo.text.toString().trim() // lee el correo sin espacios de los bordes
+        val clave = edtClave.text.toString() // lee la contraseña tal cual
+        val repetir = edtRepetir.text.toString() // lee la repetición tal cual
+
+        if (nombre.isEmpty()) { // si el nombre está vacío
+            edtNombre.error = getString(R.string.err_nombre_vacio) // muestra el error en el campo
+            edtNombre.requestFocus() // lleva el cursor al campo
+            return // sale de la función: no sigue
+        }
+
+        if (correo.isEmpty()) { // si el correo está vacío
+            edtCorreo.error = getString(R.string.err_correo_vacio) // muestra el error en el campo
+            edtCorreo.requestFocus() // lleva el cursor al campo
+            return // sale de la función
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) { // si el texto NO tiene forma de correo
+            edtCorreo.error = getString(R.string.err_correo_invalido) // muestra el error en el campo
+            edtCorreo.requestFocus() // lleva el cursor al campo
+            return // sale de la función
+        }
+
+        if (clave.length < 6) { // Firebase exige mínimo 6 caracteres
+            edtClave.error = getString(R.string.err_clave_corta) // muestra el error en el campo
+            edtClave.requestFocus() // lleva el cursor al campo
+            return // sale de la función
+        }
+
+        if (repetir != clave) { // si la repetición no es igual a la contraseña
+            edtRepetir.error = getString(R.string.err_claves_distintas) // muestra el error en el campo
+            edtRepetir.requestFocus() // lleva el cursor al campo
+            return // sale de la función
+        }
+
+        if (rgGenero.checkedRadioButtonId == -1) { // -1 significa que no hay ninguna opción elegida
+            Toast.makeText(this, R.string.err_genero_no_elegido, Toast.LENGTH_SHORT).show() // avisa con un mensaje
+            return // sale de la función
+        }
+
+        if (!chkTerminos.isChecked) { // si la casilla no está marcada
+            Toast.makeText(this, R.string.err_terminos, Toast.LENGTH_SHORT).show() // avisa con un mensaje
+            return // sale de la función
+        }
+
+        // Todo está bien. En el Commit 11 aquí se creará la cuenta en Firebase.
+        Toast.makeText(this, R.string.msg_registro_valido, Toast.LENGTH_SHORT).show() // mensaje temporal
+        finish() // cierra el Registro y vuelve al Login
+    }
+
+    fun irAlLogin(view: View) { // la llama android:onClick="irAlLogin" del texto "Ingresa"
+        finish() // cierra el Registro y vuelve al Login
     }
 }

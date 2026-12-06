@@ -133,7 +133,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/btn_crear_cuenta" />
+            android:text="@string/btn_crear_cuenta"
+            android:onClick="crearCuenta"/>
 
         <!-- Texto para volver al Login: android:onClick llama a irAlLogin() de RegistroActivity.kt. -->
         <TextView

@@ -78,4 +78,10 @@
     <string name="err_correo_vacio">Escribe tu correo</string>
     <string name="err_correo_invalido">El correo no tiene un formato válido</string>
     <string name="err_clave_vacia">Escribe tu contraseña</string>
+    <string name="err_nombre_vacio">Escribe tu nombre</string>
+    <string name="err_clave_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="err_claves_distintas">Las contraseñas no coinciden</string>
+    <string name="err_genero_no_elegido">Elige un género literario</string>
+    <string name="err_terminos">Debes aceptar los términos y condiciones</string>
+    <string name="msg_registro_valido">Datos válidos. Falta conectar con Firebase.</string>
 </resources>
