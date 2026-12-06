@@ -60,6 +60,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:onClick="recomendar"
             android:text="@string/btn_recomendar_ia" />
 
         <!-- Zona donde se mostrará la respuesta de la IA. -->

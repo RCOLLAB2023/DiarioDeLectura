@@ -118,6 +118,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:onClick="guardarLibro"
             android:text="@string/btn_guardar_libro" />
 
         <!-- Botón Volver: android:onClick llama a volver(), que cierra esta pantalla con finish(). -->
