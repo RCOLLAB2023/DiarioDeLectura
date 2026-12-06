@@ -18,6 +18,8 @@ class DetalleLibroActivity : AppCompatActivity() { // pantalla con el detalle de
         const val EXTRA_NOTA = "nota" // nombre de la caja de la nota
         const val EXTRA_RESENA = "resena" // nombre de la caja de la reseña
         const val EXTRA_LEIDO = "leido" // nombre de la caja de "ya lo leyó"
+        const val EXTRA_CAPITULOS_LEIDOS = "capitulos_leidos" // nombre de la caja de los capítulos leídos
+        const val EXTRA_TOTAL_CAPITULOS = "total_capitulos" // nombre de la caja del total de capítulos
     }
 
     override fun onCreate(savedInstanceState: Bundle?) { // se ejecuta al crear la pantalla
@@ -37,11 +39,14 @@ class DetalleLibroActivity : AppCompatActivity() { // pantalla con el detalle de
         val nota = intent.getIntExtra(EXTRA_NOTA, 0) // lee la nota; 0 si no llegó
         val resena = intent.getStringExtra(EXTRA_RESENA) ?: "" // lee la reseña
         val leido = intent.getBooleanExtra(EXTRA_LEIDO, false) // lee si ya lo terminó; false si no llegó
+        val capitulosLeidos = intent.getIntExtra(EXTRA_CAPITULOS_LEIDOS, 0) // lee los capítulos leídos; 0 si no llegó
+        val totalCapitulos = intent.getIntExtra(EXTRA_TOTAL_CAPITULOS, 0) // lee el total de capítulos; 0 si no llegó
 
         findViewById<TextView>(R.id.txtTituloDetalle).text = titulo // muestra el título
         findViewById<TextView>(R.id.txtAutorDetalle).text = autor // muestra el autor
         findViewById<TextView>(R.id.txtGeneroDetalle).text = getString(R.string.detalle_genero_fmt, genero) // "Género: Ficción"
         findViewById<TextView>(R.id.txtNotaDetalle).text = getString(R.string.detalle_nota_fmt, nota) // "Nota: 5 de 5"
+        findViewById<TextView>(R.id.txtCapitulosDetalle).text = getString(R.string.detalle_capitulos_fmt, capitulosLeidos, totalCapitulos) // "Capítulos leídos: 3 de 10"
         findViewById<TextView>(R.id.txtResenaDetalle).text = resena // muestra la reseña
         findViewById<CheckBox>(R.id.chkLeido).isChecked = leido // marca la casilla si ya lo leyó
     }

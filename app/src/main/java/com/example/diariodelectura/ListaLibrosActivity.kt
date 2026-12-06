@@ -35,6 +35,8 @@ class ListaLibrosActivity : AppCompatActivity() { // pantalla con la lista de li
         intent.putExtra(DetalleLibroActivity.EXTRA_GENERO, libro.genero) // mete el género
         intent.putExtra(DetalleLibroActivity.EXTRA_NOTA, libro.nota) // mete la nota (número)
         intent.putExtra(DetalleLibroActivity.EXTRA_RESENA, libro.resena) // mete la reseña
+        intent.putExtra(DetalleLibroActivity.EXTRA_CAPITULOS_LEIDOS, libro.capitulosLeidos) // mete los capítulos leídos (número)
+        intent.putExtra(DetalleLibroActivity.EXTRA_TOTAL_CAPITULOS, libro.totalCapitulos) // mete el total de capítulos (número)
         intent.putExtra(DetalleLibroActivity.EXTRA_LEIDO, libro.capitulosLeidos >= libro.totalCapitulos) // true si ya lo terminó
         startActivity(intent) // abre el Detalle
     }

@@ -60,6 +60,14 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/txtCapitulosDetalle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/texto_principal"
+            android:textSize="16sp" />
+
+        <TextView
             android:id="@+id/txtResenaDetalle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
