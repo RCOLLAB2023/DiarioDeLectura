@@ -88,4 +88,5 @@
     <string name="item_progreso">Capítulos: %1$d de %2$d</string>
     <string name="btn_sumar_capitulo">+1</string>
     <string name="desc_btn_sumar_capitulo">Sumar un capítulo leído</string>
+    <string name="msg_todos_capitulos">Ya leíste todos los capítulos de este libro</string>
 </resources>
