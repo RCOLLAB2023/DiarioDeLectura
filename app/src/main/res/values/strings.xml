@@ -75,4 +75,7 @@
     <string name="err_prompt_vacio">Escribe qué te gustaría leer</string>
     <string name="err_titulo_vacio">Escribe el título del libro</string>
     <string name="toast_libro_leido">Título: %1$s | Autor: %2$s | Género: %3$s | Nota: %4$s | Favorito: %5$s</string>
+    <string name="err_correo_vacio">Escribe tu correo</string>
+    <string name="err_correo_invalido">El correo no tiene un formato válido</string>
+    <string name="err_clave_vacia">Escribe tu contraseña</string>
 </resources>
