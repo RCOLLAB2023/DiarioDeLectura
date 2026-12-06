@@ -1,22 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla Lista de libros. ScrollView: permite desplazar si el contenido no cabe. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
 
+    <!-- Columna única; el padding va aquí y no en la raíz. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp">
 
+        <!-- Fila superior: título a la izquierda y botón X (cerrar sesión) a la derecha. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <!-- Título: weight 1 y ancho 0dp hacen que ocupe todo el espacio sobrante. -->
             <TextView
                 android:id="@+id/txtTituloLista"
                 android:layout_width="0dp"
@@ -27,24 +31,48 @@
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
+            <!-- X: cierra la sesión (llama a cerrarSesion() de ListaLibrosActivity.kt). -->
+            <Button
+                android:id="@+id/btnCerrarSesion"
+                style="@style/Widget.DiarioDeLectura.BotonPrincipal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/desc_btn_cerrar_sesion"
+                android:onClick="cerrarSesion"
+                android:text="@string/btn_cerrar_sesion" />
+        </LinearLayout>
+
+        <!-- Segunda fila: dos botones que reparten el ancho por igual (weight 1 cada uno). -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <!-- Abre la pantalla Agregar libro (irAAgregar). -->
             <Button
                 android:id="@+id/btnAgregarLibro"
                 style="@style/Widget.DiarioDeLectura.BotonPrincipal"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:contentDescription="@string/desc_btn_agregar"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:onClick="irAAgregar"
                 android:text="@string/btn_agregar" />
 
+            <!-- Abre la pantalla de recomendación con IA (irARecomendacion). -->
             <Button
                 android:id="@+id/btnIrIA"
                 style="@style/Widget.DiarioDeLectura.BotonPrincipal"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:contentDescription="@string/desc_btn_ia"
+                android:layout_weight="1"
+                android:onClick="irARecomendacion"
                 android:text="@string/btn_ia" />
         </LinearLayout>
 
+        <!-- Tarjeta del libro 1 (se reemplazará por un RecyclerView en los commits de la lista). -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -96,6 +124,7 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Tarjeta del libro 2. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -147,6 +176,7 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Tarjeta del libro 3. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

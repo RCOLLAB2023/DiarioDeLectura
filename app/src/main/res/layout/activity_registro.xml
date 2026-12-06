@@ -135,6 +135,7 @@
             android:layout_marginTop="16dp"
             android:text="@string/btn_crear_cuenta" />
 
+        <!-- Texto para volver al Login: android:onClick llama a irAlLogin() de RegistroActivity.kt. -->
         <TextView
             android:id="@+id/txtIrLogin"
             android:layout_width="match_parent"
@@ -142,6 +143,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:minHeight="48dp"
+            android:onClick="irAlLogin"
             android:text="@string/txt_ir_login"
             android:textColor="@color/primario"
             android:textSize="14sp"

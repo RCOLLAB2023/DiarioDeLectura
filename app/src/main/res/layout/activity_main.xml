@@ -78,7 +78,7 @@
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
-        <!-- Botón Ingresar: ahora usa el mismo estilo propio que el resto de los botones. -->
+        <!-- Botón Ingresar: android:onClick llama a la función ingresar() de MainActivity.kt. -->
         <Button
             android:id="@+id/btnIngresar"
             style="@style/Widget.DiarioDeLectura.BotonPrincipal"
@@ -87,9 +87,10 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="24dp"
             android:maxWidth="320dp"
+            android:onClick="ingresar"
             android:text="@string/btn_ingresar" />
 
-        <!-- Texto que lleva al Registro (más adelante tendrá su android:onClick). -->
+        <!-- Texto que lleva al Registro: android:onClick llama a irARegistro(). -->
         <TextView
             android:id="@+id/txtIrRegistro"
             android:layout_width="wrap_content"
@@ -97,6 +98,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:minHeight="48dp"
+            android:onClick="irARegistro"
             android:text="@string/txt_ir_registro"
             android:textColor="@color/primario"
             android:textSize="14sp"
