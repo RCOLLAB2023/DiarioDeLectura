@@ -19,6 +19,14 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException // error: esa c
 class MainActivity : AppCompatActivity() { // MainActivity es la pantalla de Login
     override fun onCreate(savedInstanceState: Bundle?) { // Android la llama al crear la pantalla
         super.onCreate(savedInstanceState) // ejecuta el código base de Android
+
+        // Sesión recordada: Firebase guarda al usuario en el teléfono; currentUser es null si nadie ha ingresado
+        if (FirebaseAuth.getInstance().currentUser != null) { // si ya hay un usuario con sesión iniciada
+            startActivity(Intent(this, ListaLibrosActivity::class.java)) // salta el Login y abre la Lista
+            finish() // cierra el Login para que "atrás" no vuelva a él
+            return // sale de onCreate: no hace falta dibujar el Login
+        }
+
         enableEdgeToEdge() // la app ocupa toda la pantalla
         setContentView(R.layout.activity_main) // dibuja el XML activity_main.xml
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets -> // escucha los márgenes de las barras

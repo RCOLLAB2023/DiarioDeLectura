@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat // ayuda para trabajar con vistas
 import androidx.core.view.WindowInsetsCompat // medidas de las barras del sistema
 import androidx.recyclerview.widget.LinearLayoutManager // organiza las filas una debajo de otra
 import androidx.recyclerview.widget.RecyclerView // la lista que reutiliza filas
+import com.google.firebase.auth.FirebaseAuth // FirebaseAuth: la puerta de entrada a la autenticación de Firebase
 
 class ListaLibrosActivity : AppCompatActivity() { // pantalla con la lista de libros
     override fun onCreate(savedInstanceState: Bundle?) { // se ejecuta al crear la pantalla
@@ -47,6 +48,7 @@ class ListaLibrosActivity : AppCompatActivity() { // pantalla con la lista de li
     }
 
     fun cerrarSesion(view: View) { // la llama android:onClick="cerrarSesion" de la X
+        FirebaseAuth.getInstance().signOut() // le dice a Firebase que olvide al usuario: ya no queda sesión guardada
         val intent = Intent(this, MainActivity::class.java) // prepara la ida al Login
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK // borra las pantallas anteriores
         startActivity(intent) // abre el Login
