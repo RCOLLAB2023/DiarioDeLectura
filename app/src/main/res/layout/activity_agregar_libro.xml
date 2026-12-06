@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ScrollView: permite desplazar el formulario si no cabe en la pantalla. Su id "main" lo usa el .kt para los márgenes del sistema. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
 
+    <!-- Un único LinearLayout vertical: apila los campos uno bajo otro. El padding va aquí y no en la raíz. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp">
 
+        <!-- Título de la pantalla. -->
         <TextView
             android:id="@+id/txtTituloAgregar"
             android:layout_width="wrap_content"
@@ -20,6 +23,7 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
+        <!-- Campo de texto: título del libro. inputType capitaliza la primera letra. -->
         <EditText
             android:id="@+id/edtTituloLibro"
             android:layout_width="match_parent"
@@ -32,6 +36,7 @@
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
+        <!-- Campo de texto: autor del libro. -->
         <EditText
             android:id="@+id/edtAutor"
             android:layout_width="match_parent"
@@ -44,6 +49,7 @@
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
+        <!-- Etiqueta que explica el Spinner de género. -->
         <TextView
             android:id="@+id/txtEtiquetaGenero"
             android:layout_width="wrap_content"
@@ -54,13 +60,15 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
+        <!-- Spinner de género. Id con prefijo spn (feedback ES1). entries lee las opciones desde strings.xml. -->
         <Spinner
-            android:id="@+id/spGenero"
+            android:id="@+id/spnGenero"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:entries="@array/generos"
             android:minHeight="48dp" />
 
+        <!-- Etiqueta que explica el Spinner de nota. -->
         <TextView
             android:id="@+id/txtEtiquetaNota"
             android:layout_width="wrap_content"
@@ -71,13 +79,15 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
+        <!-- Spinner de calificación (1 a 5). Id con prefijo spn (feedback ES1). -->
         <Spinner
-            android:id="@+id/spCalificacion"
+            android:id="@+id/spnCalificacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:entries="@array/calificaciones"
             android:minHeight="48dp" />
 
+        <!-- Campo de reseña de varias líneas; gravity top|start deja el texto arriba a la izquierda. -->
         <EditText
             android:id="@+id/edtResena"
             android:layout_width="match_parent"
@@ -91,6 +101,7 @@
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
+        <!-- Interruptor Material para marcar el libro como favorito. -->
         <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/swFavorito"
             android:layout_width="match_parent"
@@ -100,6 +111,7 @@
             android:text="@string/sw_favorito"
             android:textColor="@color/texto_principal" />
 
+        <!-- Botón principal: usa el estilo propio de la app (themes.xml). -->
         <Button
             android:id="@+id/btnGuardarLibro"
             style="@style/Widget.DiarioDeLectura.BotonPrincipal"

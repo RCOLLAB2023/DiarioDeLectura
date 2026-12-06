@@ -1,17 +1,29 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Tema base de la aplicación. -->
+<resources>
+    <!-- Tema base de la aplicación (modo claro): define el color primario y el fondo de las pantallas. -->
     <style name="Base.Theme.DiarioDeLectura" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Color principal de la app, tomado de colors.xml. -->
         <item name="colorPrimary">@color/primario</item>
+        <!-- Color del texto que va sobre el color principal. -->
         <item name="colorOnPrimary">@color/sobre_primario</item>
+        <!-- Fondo de todas las ventanas de la app. -->
         <item name="android:windowBackground">@color/fondo_pantalla</item>
     </style>
 
+    <!-- Tema que usa el manifiesto; hereda todo del tema base. -->
     <style name="Theme.DiarioDeLectura" parent="Base.Theme.DiarioDeLectura" />
 
-    <!-- Estilo propio para los botones principales. -->
+    <!-- Estilo propio y único para TODOS los botones principales de la app. -->
     <style name="Widget.DiarioDeLectura.BotonPrincipal" parent="Widget.Material3.Button">
+        <!-- Altura mínima cómoda para tocar con el dedo. -->
         <item name="android:minHeight">56dp</item>
+        <!-- Tamaño y grosor del texto del botón. -->
         <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <!-- Color del texto del botón (cambia en modo oscuro vía values-night/colors.xml). -->
+        <item name="android:textColor">@color/texto_boton</item>
+        <!-- Color de fondo del botón: el color primario de la app. -->
+        <item name="backgroundTint">@color/primario</item>
+        <!-- Esquinas redondeadas. -->
         <item name="cornerRadius">12dp</item>
     </style>
 </resources>

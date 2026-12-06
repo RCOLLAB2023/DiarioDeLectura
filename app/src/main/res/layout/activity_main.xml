@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de Login. La raíz es un ConstraintLayout sin padding; el padding va en el LinearLayout interior. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Columna central: se ancla a los cuatro bordes, por eso queda centrada verticalmente. -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -16,6 +18,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Logo de la app. contentDescription lo describe para lectores de pantalla. -->
         <ImageView
             android:id="@+id/imgLogo"
             android:layout_width="96dp"
@@ -23,6 +26,7 @@
             android:contentDescription="@string/desc_logo"
             android:src="@drawable/log_diario" />
 
+        <!-- Nombre de la app. -->
         <TextView
             android:id="@+id/txtTituloApp"
             android:layout_width="wrap_content"
@@ -33,6 +37,7 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
+        <!-- Eslogan bajo el nombre. -->
         <TextView
             android:id="@+id/txtSlogan"
             android:layout_width="wrap_content"
@@ -43,6 +48,7 @@
             android:textColor="@color/texto_secundario"
             android:textSize="14sp" />
 
+        <!-- Campo de correo: el teclado muestra la arroba (textEmailAddress). -->
         <EditText
             android:id="@+id/edtCorreo"
             android:layout_width="match_parent"
@@ -57,6 +63,7 @@
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
+        <!-- Campo de contraseña: textPassword oculta lo que se escribe. -->
         <EditText
             android:id="@+id/edtClave"
             android:layout_width="match_parent"
@@ -71,18 +78,18 @@
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
+        <!-- Botón Ingresar: ahora usa el mismo estilo propio que el resto de los botones. -->
         <Button
             android:id="@+id/btnIngresar"
+            style="@style/Widget.DiarioDeLectura.BotonPrincipal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="24dp"
-            android:minHeight="48dp"
             android:maxWidth="320dp"
-            android:text="@string/btn_ingresar"
-            android:backgroundTint="@color/primario"
-            android:textColor="@color/texto_boton"/>
+            android:text="@string/btn_ingresar" />
 
+        <!-- Texto que lleva al Registro (más adelante tendrá su android:onClick). -->
         <TextView
             android:id="@+id/txtIrRegistro"
             android:layout_width="wrap_content"
