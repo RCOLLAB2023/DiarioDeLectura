@@ -49,6 +49,19 @@
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
+        <!-- Campo numérico: total de capítulos del libro. inputType number muestra solo el teclado de números. -->
+        <EditText
+            android:id="@+id/edtTotalCapitulos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="@string/hint_total_capitulos"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:minHeight="48dp"
+            android:textColor="@color/texto_principal"
+            android:textColorHint="@color/texto_secundario" />
+
         <!-- Etiqueta que explica el Spinner de género. -->
         <TextView
             android:id="@+id/txtEtiquetaGenero"

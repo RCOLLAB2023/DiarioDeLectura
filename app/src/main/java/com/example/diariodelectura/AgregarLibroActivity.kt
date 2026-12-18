@@ -24,27 +24,43 @@ class AgregarLibroActivity : AppCompatActivity() { // pantalla para agregar un l
     }
 
     fun guardarLibro(view: View) { // la llama android:onClick="guardarLibro" del botón Guardar
+        //region Variables
         val edtTitulo = findViewById<EditText>(R.id.edtTituloLibro) // busca el campo del título
         val edtAutor = findViewById<EditText>(R.id.edtAutor) // busca el campo del autor
+        val edtTotal = findViewById<EditText>(R.id.edtTotalCapitulos) // busca el campo numérico del total de capítulos
         val spnGenero = findViewById<Spinner>(R.id.spnGenero) // busca la lista de géneros
         val spnCalificacion = findViewById<Spinner>(R.id.spnCalificacion) // busca la lista de notas
         val swFavorito = findViewById<CompoundButton>(R.id.swFavorito) // busca el interruptor de favorito
 
         val titulo = edtTitulo.text.toString().trim() // lee el título y quita espacios de los bordes
         val autor = edtAutor.text.toString().trim() // lee el autor y quita espacios de los bordes
+        val total = edtTotal.text.toString().trim().toIntOrNull() // convierte el texto en número; si está vacío o no es número, da null
+        //endregion
 
+        //region Validaciones locales
         if (titulo.isEmpty()) { // si el título está vacío
             edtTitulo.error = getString(R.string.err_titulo_vacio) // muestra el error en el propio campo
             edtTitulo.requestFocus() // lleva el cursor al campo
             return // sale de la función: no sigue
         }
+        if (autor.isEmpty()) { // si el autor está vacío
+            edtAutor.error = getString(R.string.err_autor_vacio) // muestra el error en el campo del autor
+            edtAutor.requestFocus() // lleva el cursor al campo
+            return // sale de la función: no sigue
+        }
+        if (total == null || total < 1) { // si no es un número, o es menor que 1
+            edtTotal.error = getString(R.string.err_total_invalido) // muestra el error en el campo numérico
+            edtTotal.requestFocus() // lleva el cursor al campo
+            return // sale de la función: no sigue
+        }
+        //endregion
 
         val genero = spnGenero.selectedItem.toString() // opción elegida en la lista de géneros
         val nota = spnCalificacion.selectedItem.toString() // opción elegida en la lista de notas
         val favorito = if (swFavorito.isChecked) "Sí" else "No" // convierte el interruptor en texto
 
-        val mensaje = getString(R.string.toast_libro_leido, titulo, autor, genero, nota, favorito) // rellena los huecos %1$s...%5$s
-        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show() // muestra el mensaje largo en pantalla
+        val mensaje = getString(R.string.toast_libro_leido, titulo, autor, genero, nota, favorito, total) // rellena los huecos %1$s...%6$d
+        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show() // provisorio: muestra lo leído; en el Commit 3 se reemplaza por Firestore
     }
 
     fun volver(view: View) { // la llama android:onClick="volver" del botón Volver
