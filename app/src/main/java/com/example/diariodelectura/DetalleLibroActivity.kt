@@ -61,6 +61,11 @@ class DetalleLibroActivity : AppCompatActivity() { // pantalla con el detalle de
 
     // La llama android:onClick="btnEliminarOnClick" del botón Eliminar
     fun btnEliminarOnClick(view: View) {
+        // NUEVO: si no hay internet, avisa y no intenta borrar (sin red, Firestore dejaría el borrado esperando en silencio)
+        if (!Conexion.hayInternet(this)) { // revisa la conexión
+            Toast.makeText(this, R.string.err_sin_conexion, Toast.LENGTH_LONG).show() // muestra "Sin conexión a internet..."
+            return // sale de la función: no borra y la app sigue funcionando
+        }
         val uid = FirebaseAuth.getInstance().currentUser!!.uid // UID de la cuenta con sesión abierta
         FirebaseFirestore.getInstance() // trae la base de datos del proyecto
             .collection("usuarios").document(uid).collection("libros") // la ruta: usuarios / UID / libros

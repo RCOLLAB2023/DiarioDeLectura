@@ -56,6 +56,12 @@ class AgregarLibroActivity : AppCompatActivity() { // pantalla para agregar un l
         }
         //endregion
 
+        // NUEVO: si no hay internet, avisa y no intenta guardar (sin red, Firestore dejaría la escritura esperando en silencio)
+        if (!Conexion.hayInternet(this)) { // revisa la conexión
+            Toast.makeText(this, R.string.err_sin_conexion, Toast.LENGTH_LONG).show() // muestra "Sin conexión a internet..."
+            return // sale de la función: no guarda y la app sigue funcionando
+        }
+
         val genero = spnGenero.selectedItem.toString() // opción elegida en la lista de géneros
         val nota = spnCalificacion.selectedItem.toString().toInt() // opción elegida (1 a 5) convertida en número
         val resena = edtResena.text.toString().trim() // lee la reseña (es opcional, puede quedar vacía)

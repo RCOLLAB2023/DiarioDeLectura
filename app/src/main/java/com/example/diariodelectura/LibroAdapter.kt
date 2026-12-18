@@ -50,6 +50,11 @@ class LibroAdapter(
 
         holder.btnSumar.setOnClickListener { // qué pasa al tocar el botón +1
             if (libro.capitulosLeidos < libro.totalCapitulos) { // si todavía le faltan capítulos
+                // NUEVO: si no hay internet, avisa y no intenta guardar (sin red, Firestore dejaría la escritura esperando en silencio)
+                if (!Conexion.hayInternet(contexto)) { // revisa la conexión
+                    Toast.makeText(contexto, R.string.err_sin_conexion, Toast.LENGTH_LONG).show() // muestra "Sin conexión a internet..."
+                    return@setOnClickListener // sale del clic: no suma y la app sigue funcionando
+                }
                 val nuevoValor = libro.capitulosLeidos + 1 // calcula el valor nuevo, pero aún no lo aplica a la pantalla
                 val uid = FirebaseAuth.getInstance().currentUser!!.uid // UID de la cuenta con sesión abierta
                 holder.btnSumar.isEnabled = false // desactiva el botón mientras Firestore responde (evita dobles toques)
@@ -65,7 +70,7 @@ class LibroAdapter(
                             if (posicionActual != RecyclerView.NO_POSITION) { // comprueba que la fila siga existiendo
                                 notifyItemChanged(posicionActual) // vuelve a dibujar solo esta fila con el dato nuevo
                             }
-                        } else { // si Firestore falló (sin internet, reglas, etc.)
+                        } else { // si Firestore falló (reglas, etc.)
                             val motivo = resultado.exception?.message ?: "" // motivo del error; vacío si no hay
                             Toast.makeText(contexto, contexto.getString(R.string.err_no_se_pudo_actualizar, motivo), Toast.LENGTH_LONG).show() // lo muestra
                         }

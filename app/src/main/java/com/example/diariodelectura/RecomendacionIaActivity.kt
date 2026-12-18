@@ -39,6 +39,13 @@ class RecomendacionIaActivity : AppCompatActivity() { // pantalla de recomendaci
         }
 
         val txtRespuesta = findViewById<TextView>(R.id.txtRespuestaIA) // busca el texto de la respuesta
+
+        // NUEVO: si no hay internet, avisa en la zona de respuesta y no consulta nada
+        if (!Conexion.hayInternet(this)) { // revisa la conexión
+            txtRespuesta.text = getString(R.string.err_sin_conexion) // muestra "Sin conexión a internet..."
+            return // sale de la función: no consulta Firestore ni llama a Gemini
+        }
+
         txtRespuesta.text = getString(R.string.ia_leyendo) // texto de espera mientras se leen los libros
         view.isEnabled = false // desactiva el botón para evitar toques repetidos mientras se espera
 
