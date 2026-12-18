@@ -114,6 +114,7 @@
                 android:layout_weight="1"
                 android:text="@string/btn_editar" />
 
+            <!-- NUEVO: onClick llama a btnEliminarOnClick() de DetalleLibroActivity.kt -->
             <Button
                 android:id="@+id/btnEliminar"
                 style="@style/Widget.DiarioDeLectura.BotonPrincipal"
@@ -121,6 +122,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
+                android:onClick="btnEliminarOnClick"
                 android:text="@string/btn_eliminar" />
         </LinearLayout>
 

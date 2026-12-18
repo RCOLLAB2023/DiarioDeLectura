@@ -7,6 +7,8 @@ import android.widget.Button // Button: botón
 import android.widget.TextView // TextView: texto que solo se muestra
 import android.widget.Toast // Toast: mensaje corto que aparece y se va solo
 import androidx.recyclerview.widget.RecyclerView // RecyclerView: lista que reutiliza las filas al hacer scroll
+import com.google.firebase.auth.FirebaseAuth // FirebaseAuth: para saber quién tiene la sesión abierta
+import com.google.firebase.firestore.FirebaseFirestore // FirebaseFirestore: la base de datos en la nube
 
 // El adaptador recibe la lista de libros y una función opcional que se ejecuta al tocar una fila.
 // ": (Libro) -> Unit = {}" significa: una función que recibe un Libro y no devuelve nada; por defecto no hace nada.
@@ -44,13 +46,30 @@ class LibroAdapter(
         holder.txtGeneroNota.text = contexto.getString(R.string.item_genero_nota, libro.genero, libro.nota) // "Ficción · Nota 5/5"
         holder.txtProgreso.text = contexto.getString(R.string.item_progreso, libro.capitulosLeidos, libro.totalCapitulos) // "Capítulos: 12 de 20"
 
+        holder.btnSumar.isEnabled = true // la fila puede venir reutilizada: se asegura de que el botón esté activo
+
         holder.btnSumar.setOnClickListener { // qué pasa al tocar el botón +1
             if (libro.capitulosLeidos < libro.totalCapitulos) { // si todavía le faltan capítulos
-                libro.capitulosLeidos++ // suma un capítulo leído (por eso capitulosLeidos es var)
-                val posicionActual = holder.adapterPosition // posición actual de esta fila en la lista
-                if (posicionActual != RecyclerView.NO_POSITION) { // comprueba que la fila siga existiendo
-                    notifyItemChanged(posicionActual) // vuelve a dibujar solo esta fila con el dato nuevo
-                }
+                val nuevoValor = libro.capitulosLeidos + 1 // calcula el valor nuevo, pero aún no lo aplica a la pantalla
+                val uid = FirebaseAuth.getInstance().currentUser!!.uid // UID de la cuenta con sesión abierta
+                holder.btnSumar.isEnabled = false // desactiva el botón mientras Firestore responde (evita dobles toques)
+                FirebaseFirestore.getInstance() // trae la base de datos del proyecto
+                    .collection("usuarios").document(uid).collection("libros") // la ruta: usuarios / UID / libros
+                    .document(libro.id) // el documento de ESTE libro, buscado por su ID
+                    .update("capitulosLeidos", nuevoValor) // cambia solo ese campo en la nube
+                    .addOnCompleteListener { resultado -> // corre cuando Firestore responde
+                        holder.btnSumar.isEnabled = true // vuelve a activar el botón
+                        if (resultado.isSuccessful) { // si Firestore guardó bien
+                            libro.capitulosLeidos = nuevoValor // recién ahora se actualiza el dato local (por eso es var)
+                            val posicionActual = holder.adapterPosition // posición actual de esta fila en la lista
+                            if (posicionActual != RecyclerView.NO_POSITION) { // comprueba que la fila siga existiendo
+                                notifyItemChanged(posicionActual) // vuelve a dibujar solo esta fila con el dato nuevo
+                            }
+                        } else { // si Firestore falló (sin internet, reglas, etc.)
+                            val motivo = resultado.exception?.message ?: "" // motivo del error; vacío si no hay
+                            Toast.makeText(contexto, contexto.getString(R.string.err_no_se_pudo_actualizar, motivo), Toast.LENGTH_LONG).show() // lo muestra
+                        }
+                    }
             } else { // si ya leyó todos
                 Toast.makeText(contexto, R.string.msg_todos_capitulos, Toast.LENGTH_SHORT).show() // avisa con un mensaje
             }

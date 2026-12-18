@@ -68,6 +68,7 @@ class ListaLibrosActivity : AppCompatActivity() { // pantalla con la lista de li
 
     private fun abrirDetalle(libro: Libro) { // arma el viaje al Detalle llevando los datos del libro
         val intent = Intent(this, DetalleLibroActivity::class.java) // mensaje: abrir la pantalla Detalle
+        intent.putExtra(DetalleLibroActivity.EXTRA_ID, libro.id) // NUEVO: mete el ID del documento, para poder borrarlo en el Detalle
         intent.putExtra(DetalleLibroActivity.EXTRA_TITULO, libro.titulo) // mete el título en el mensaje
         intent.putExtra(DetalleLibroActivity.EXTRA_AUTOR, libro.autor) // mete el autor
         intent.putExtra(DetalleLibroActivity.EXTRA_GENERO, libro.genero) // mete el género
