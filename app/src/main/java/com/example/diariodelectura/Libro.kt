@@ -2,6 +2,7 @@ package com.example.diariodelectura // paquete (carpeta lógica) donde vive esta
 
 // data class: clase pensada solo para guardar datos; Kotlin le crea toString, equals y copy solos
 data class Libro(
+    val id: String, // ID del documento en Firestore: el +1 y Eliminar lo usan para saber qué documento cambiar
     val titulo: String, // título del libro (val: no cambia nunca)
     val autor: String, // autor del libro
     val genero: String, // género literario

@@ -24,15 +24,6 @@
     <string name="desc_btn_agregar">Agregar libro nuevo</string>
     <string name="btn_ia">Pedir IA</string>
     <string name="desc_btn_ia">Pedir recomendación a la IA</string>
-    <string name="libro1_titulo">La casa del faro</string>
-    <string name="libro1_autor">Mara Ventura</string>
-    <string name="libro1_nota">★ 5</string>
-    <string name="libro2_titulo">Cartas desde el sur</string>
-    <string name="libro2_autor">Tomás Arce</string>
-    <string name="libro2_nota">★ 4</string>
-    <string name="libro3_titulo">El mapa de las nubes</string>
-    <string name="libro3_autor">Inés Valdivia</string>
-    <string name="libro3_nota">★ 3</string>
 
     <string name="titulo_agregar">Agregar libro</string>
     <string name="hint_titulo_libro">Título del libro</string>
@@ -79,6 +70,7 @@
     <string name="err_total_invalido">Escribe cuántos capítulos tiene (un número mayor que 0)</string>
     <string name="msg_libro_guardado">Libro guardado</string>
     <string name="err_no_se_pudo_guardar">No se pudo guardar: %1$s</string>
+    <string name="err_no_se_pudo_cargar">No se pudo cargar tu lista: %1$s</string>
     <string name="err_correo_vacio">Escribe tu correo</string>
     <string name="err_correo_invalido">El correo no tiene un formato válido</string>
     <string name="err_clave_vacia">Escribe tu contraseña</string>
