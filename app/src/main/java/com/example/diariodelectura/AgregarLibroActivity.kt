@@ -2,7 +2,6 @@ package com.example.diariodelectura // paquete (carpeta lógica) donde vive esta
 
 import android.os.Bundle // Bundle: estado guardado de la pantalla
 import android.view.View // View: tipo del elemento tocado
-import android.widget.CompoundButton // CompoundButton: clase base de los interruptores (Switch) y casillas
 import android.widget.EditText // EditText: campo donde se escribe
 import android.widget.Spinner // Spinner: lista desplegable
 import android.widget.Toast // Toast: mensaje corto que aparece y se va solo
@@ -10,6 +9,8 @@ import androidx.activity.enableEdgeToEdge // dibuja bajo las barras del sistema
 import androidx.appcompat.app.AppCompatActivity // clase base de las pantallas
 import androidx.core.view.ViewCompat // ayuda para trabajar con vistas
 import androidx.core.view.WindowInsetsCompat // medidas de las barras del sistema
+import com.google.firebase.auth.FirebaseAuth // FirebaseAuth: para saber quién tiene la sesión abierta
+import com.google.firebase.firestore.FirebaseFirestore // FirebaseFirestore: la base de datos en la nube
 
 class AgregarLibroActivity : AppCompatActivity() { // pantalla para agregar un libro
     override fun onCreate(savedInstanceState: Bundle?) { // se ejecuta al crear la pantalla
@@ -28,9 +29,9 @@ class AgregarLibroActivity : AppCompatActivity() { // pantalla para agregar un l
         val edtTitulo = findViewById<EditText>(R.id.edtTituloLibro) // busca el campo del título
         val edtAutor = findViewById<EditText>(R.id.edtAutor) // busca el campo del autor
         val edtTotal = findViewById<EditText>(R.id.edtTotalCapitulos) // busca el campo numérico del total de capítulos
+        val edtResena = findViewById<EditText>(R.id.edtResena) // busca el campo de la reseña
         val spnGenero = findViewById<Spinner>(R.id.spnGenero) // busca la lista de géneros
         val spnCalificacion = findViewById<Spinner>(R.id.spnCalificacion) // busca la lista de notas
-        val swFavorito = findViewById<CompoundButton>(R.id.swFavorito) // busca el interruptor de favorito
 
         val titulo = edtTitulo.text.toString().trim() // lee el título y quita espacios de los bordes
         val autor = edtAutor.text.toString().trim() // lee el autor y quita espacios de los bordes
@@ -56,11 +57,32 @@ class AgregarLibroActivity : AppCompatActivity() { // pantalla para agregar un l
         //endregion
 
         val genero = spnGenero.selectedItem.toString() // opción elegida en la lista de géneros
-        val nota = spnCalificacion.selectedItem.toString() // opción elegida en la lista de notas
-        val favorito = if (swFavorito.isChecked) "Sí" else "No" // convierte el interruptor en texto
+        val nota = spnCalificacion.selectedItem.toString().toInt() // opción elegida (1 a 5) convertida en número
+        val resena = edtResena.text.toString().trim() // lee la reseña (es opcional, puede quedar vacía)
 
-        val mensaje = getString(R.string.toast_libro_leido, titulo, autor, genero, nota, favorito, total) // rellena los huecos %1$s...%6$d
-        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show() // provisorio: muestra lo leído; en el Commit 3 se reemplaza por Firestore
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid // UID de la cuenta con sesión abierta; !! porque a esta pantalla solo se llega con sesión
+        val datos = hashMapOf<String, Any>( // arma los campos del documento: nombre del campo to valor
+            "titulo" to titulo, // campo de texto: título
+            "autor" to autor, // campo de texto: autor
+            "genero" to genero, // campo de texto: género
+            "nota" to nota, // campo numérico: nota de 1 a 5
+            "resena" to resena, // campo de texto: reseña
+            "totalCapitulos" to total, // campo numérico: lo escribió la persona
+            "capitulosLeidos" to 0 // campo numérico: parte en 0 y el botón +1 lo sube
+        )
+
+        val db = FirebaseFirestore.getInstance() // trae la base de datos del proyecto
+        db.collection("usuarios").document(uid).collection("libros") // la ruta: usuarios / UID / libros
+            .add(datos) // crea un documento nuevo con un ID inventado por Firestore
+            .addOnCompleteListener(this) { entregado -> // lo de las llaves corre cuando Firestore responde
+                if (entregado.isSuccessful) { // si se guardó
+                    Toast.makeText(this, R.string.msg_libro_guardado, Toast.LENGTH_SHORT).show() // avisa que se guardó
+                    finish() // cierra el formulario y reaparece la Lista
+                } else { // si falló
+                    val motivo = entregado.exception?.message ?: "" // motivo del error; texto vacío si no hay
+                    Toast.makeText(this, getString(R.string.err_no_se_pudo_guardar, motivo), Toast.LENGTH_LONG).show() // muestra el motivo y se queda en el formulario
+                }
+            }
     }
 
     fun volver(view: View) { // la llama android:onClick="volver" del botón Volver
