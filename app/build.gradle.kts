@@ -46,6 +46,8 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(platform(libs.firebase.bom)) // BoM: fija las versiones compatibles de Firebase
     implementation(libs.firebase.auth) // Firebase Authentication (correo y contraseña)
+    // Firestore: base de datos en la nube (la version la fija la BoM de arriba)
+    implementation(libs.firebase.firestore)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
