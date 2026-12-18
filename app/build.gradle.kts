@@ -48,6 +48,8 @@ dependencies {
     implementation(libs.firebase.auth) // Firebase Authentication (correo y contraseña)
     // Firestore: base de datos en la nube (la version la fija la BoM de arriba)
     implementation(libs.firebase.firestore)
+    // Firebase AI Logic: permite llamar a Gemini desde la app (la version tambien la fija la BoM)
+    implementation(libs.firebase.ai)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
