@@ -102,4 +102,18 @@
     <string name="msg_libro_eliminado">Libro eliminado</string>
     <string name="err_no_se_pudo_eliminar">No se pudo eliminar: %1$s</string>
     <string name="err_no_se_pudo_actualizar">No se pudo actualizar: %1$s</string>
+
+    <!-- Commit 7: textos para Gemini. El modelo y la instruccion viven aqui y no en el codigo -->
+    <!-- Nombre del modelo de Gemini; translatable=false porque es un nombre tecnico que no se traduce -->
+    <string name="ia_modelo" translatable="false">gemini-3.5-flash-lite</string>
+    <!-- Instruccion para Gemini: %1$s es lo que la persona escribe y %2$s es la lista de sus libros (uno por linea) -->
+    <string name="ia_instruccion">Eres un asistente de lectura amable. Lo que la persona quiere saber o leer: %1$s. Estos son los libros que ya tiene registrados, uno por línea, con su autor, género, nota de 1 a 5 y capítulos leídos: %2$s. Usa SOLO los libros de esa lista para responder y nómbralos por su título. No inventes libros que no estén en la lista. Responde en español, con lenguaje respetuoso, en un máximo de 6 líneas, sin Markdown ni asteriscos. No pidas ni menciones correos, identificadores ni datos personales.</string>
+    <!-- Texto de espera mientras se leen los libros de Firestore -->
+    <string name="ia_leyendo">Leyendo tus libros…</string>
+    <!-- Texto de espera mientras Gemini responde -->
+    <string name="ia_pensando">Pensando tu recomendación…</string>
+    <!-- Mensaje cuando la cuenta no tiene libros: en ese caso no se llama a Gemini -->
+    <string name="ia_sin_libros">Aún no tienes libros guardados. Agrega al menos uno para recibir una recomendación.</string>
+    <!-- Mensaje de error de la IA; %1$s es el motivo -->
+    <string name="ia_error">No se pudo obtener la recomendación: %1$s</string>
 </resources>

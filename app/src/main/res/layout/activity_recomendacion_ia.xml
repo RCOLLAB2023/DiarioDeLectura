@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Pantalla de recomendación con IA. ScrollView por si el contenido no cabe en pantallas pequeñas. -->
+<!-- tools: namespace para texto de ejemplo que solo se ve en el editor y no queda en la app -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -63,15 +65,15 @@
             android:onClick="recomendar"
             android:text="@string/btn_recomendar_ia" />
 
-        <!-- Zona donde se mostrará la respuesta de la IA. -->
+        <!-- Zona donde se mostrará la respuesta de la IA. Al abrir queda vacía: tools:text es solo vista previa del editor. -->
         <TextView
             android:id="@+id/txtRespuestaIA"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:padding="16dp"
-            android:text="@string/respuesta_ia_ejemplo"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            tools:text="@string/respuesta_ia_ejemplo" />
 
     </LinearLayout>
 </ScrollView>
